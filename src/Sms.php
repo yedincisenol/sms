@@ -42,9 +42,10 @@ class Sms
      * @param $message string
      * @param $numbers array
      * @param $header string  SMS HEADER
+     * @param $sanitize bool  false sends the text as it is (supported by Mutlucell)
      */
-    public function send($message, $numbers, $header)
+    public function send($message, $numbers, $header, $sanitize = true)
     {
-        $this->driver->send($message, $numbers, $header);
+        $this->driver->send($message, $numbers, $header, $sanitize);
     }
 }

@@ -6,6 +6,9 @@ return [
         'request_endpoint' => 'https://smsgw.mutlucell.com/smsgw-ws/sndblkex',
         'username'         => 'username',
         'password'         => 'password',
+        // Seconds.
+        'connect_timeout'  => 5,
+        'timeout'          => 15,
     ],
     'EflatunSms' => [
         'request_endpoint' => 'http://panel.eflatunsms.com/httpapi/Send_Sms.aspx',
