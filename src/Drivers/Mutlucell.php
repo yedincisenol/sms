@@ -12,29 +12,36 @@ class Mutlucell extends Sms
      * @param $message
      * @param $numbers
      * @param $header
+     * @param bool $sanitize false sends the text as it is; true strips all but letters, digits and ". / - ?"
      *
      * @throws DriverSmsSendFailException
      * @throws \GuzzleHttp\Exception\GuzzleException
      *
      * @return mixed
      */
-    public function send($message, $numbers, $header)
+    public function send($message, $numbers, $header, $sanitize = true)
     {
-        $message = preg_replace('/[^A-Za-z0-9-ıİüÜçÇşŞğĞöÖ. \/\-?]/', '', $message);
+        if ($sanitize) {
+            $message = preg_replace('/[^A-Za-z0-9-ıİüÜçÇşŞğĞöÖ. \/\-?]/', '', $message);
+        }
+
         $xml = new \SimpleXMLElement('<?xml version="1.0" encoding="utf-8"?><smspack></smspack>');
         $xml->addAttribute('ka', $this->config['username']);
         $xml->addAttribute('pwd', $this->config['password']);
         $xml->addAttribute('org', $header);
 
         $child = $xml->addChild('mesaj');
-        $child->addChild('metin', $message);
-        $child->addChild('nums', implode(',', $numbers));
+        // Assigning (unlike addChild's value argument) escapes &, < and >.
+        $child->metin = $message;
+        $child->nums = implode(',', $numbers);
 
         $response = $this->httpClient->request('POST', $this->config['request_endpoint'], [
             'headers'   => [
                 'content_type'  => 'text/xml',
             ],
-            'body'  => $xml->asXML(),
+            'body'            => $xml->asXML(),
+            'connect_timeout' => $this->config['connect_timeout'],
+            'timeout'         => $this->config['timeout'],
         ]);
 
         return $this->checkResponse($response);
