@@ -3,7 +3,6 @@
     "description": "Send sms with Php",
     "type": "library",
     "license": "MIT",
-    "version": "1.5.2",
     "authors": [
         {
             "name": "Ibrahim S. Orencik",
